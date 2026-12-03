@@ -1,16 +1,16 @@
-# mcp-guard
+# fastmcp-token-guard
 
 ASGI authentication middleware for [FastMCP](https://github.com/jlowin/fastmcp) servers.
 
-[![PyPI version](https://badge.fury.io/py/mcp-guard.svg)](https://badge.fury.io/py/mcp-guard)
+[![PyPI version](https://badge.fury.io/py/fastmcp-token-guard.svg)](https://badge.fury.io/py/fastmcp-token-guard)
 [![Python 3.15+](https://img.shields.io/badge/python-3.15+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## What is mcp-guard?
+## What is fastmcp-token-guard?
 
 MCP (Model Context Protocol) servers expose tools and resources to AI models. By default, these servers have no authentication — anyone with the URL can access them.
 
-**mcp-guard** is an ASGI middleware that sits in front of your FastMCP server and validates every incoming request before it reaches your tools. It supports multiple authentication strategies out of the box and is designed to be extended with your own validators.
+**fastmcp-token-guard** is an ASGI middleware that sits in front of your FastMCP server and validates every incoming request before it reaches your tools. It supports multiple authentication strategies out of the box and is designed to be extended with your own validators.
 
 ```
 Client → [McpGuardMiddleware] → FastMCP Server
@@ -39,19 +39,19 @@ Client → [McpGuardMiddleware] → FastMCP Server
 ## Installation
 
 ```bash
-uv add mcp-guard
+uv add fastmcp-token-guard
 ```
 
 With Redis support:
 ```bash
-uv add mcp-guard[redis]
+uv add fastmcp-token-guard[redis]
 ```
 
 ## Quick start
 
 ```python
 from fastmcp import FastMCP
-from mcp_guard import McpGuardMiddleware, JWTValidator
+from fastmcp_token_guard import McpGuardMiddleware, JWTValidator
 
 mcp = FastMCP("My Server")
 
@@ -70,14 +70,14 @@ Requests without a valid token receive a `401 Unauthorized` response.
 
 ## Validators
 
-Validators are responsible for checking whether a token is valid. mcp-guard ships with four built-in validators.
+Validators are responsible for checking whether a token is valid. fastmcp-token-guard ships with four built-in validators.
 
 ### JWT
 
 Validates tokens signed with a secret key (HS256) or a public/private key pair (RS256, ES256).
 
 ```python
-from mcp_guard import JWTValidator
+from fastmcp_token_guard import JWTValidator
 
 validator = JWTValidator(
     secret_key="your-secret-key",
@@ -90,7 +90,7 @@ validator = JWTValidator(
 Validates encrypted tokens. Unlike JWT (which is only signed), JWE tokens are fully encrypted — the payload cannot be read without the key.
 
 ```python
-from mcp_guard import JWEValidator
+from fastmcp_token_guard import JWEValidator
 
 validator = JWEValidator(
     key=b"your-32-byte-key-here-padded-123",  # must be bytes, 32 bytes for A256KW
@@ -114,7 +114,7 @@ Validates JWT tokens using public keys downloaded automatically from a JWKS endp
 The public keys are cached to avoid downloading them on every request. When a token fails validation, the keys are refreshed once in case the provider has rotated them. To prevent abuse, two safety limits apply: a cooldown between refreshes and a maximum number of refresh attempts per token.
 
 ```python
-from mcp_guard import JWKSValidator
+from fastmcp_token_guard import JWKSValidator
 
 validator = JWKSValidator(
     jwks_url="https://your-domain.auth0.com/.well-known/jwks.json",
@@ -139,14 +139,14 @@ Delegates token validation to an external authentication service. Useful when yo
 The middleware sends the token to your auth service via HTTP POST. If the service responds with `200 OK`, the token is considered valid.
 
 ```python
-from mcp_guard import ProxyValidator
+from fastmcp_token_guard import ProxyValidator
 
 validator = ProxyValidator(
     validation_url="https://your-auth-service.com/validate",
     timeout=5.0,
-    extra_headers={"X-Service": "mcp-guard"},  # optional additional headers
-    verify_ssl=True,                            # set to False for self-signed certs
-    success_status_codes=[200],                 # codes considered as valid
+    extra_headers={"X-Service": "fastmcp-token-guard"},  # optional additional headers
+    verify_ssl=True,                                      # set to False for self-signed certs
+    success_status_codes=[200],                           # codes considered as valid
 )
 ```
 
@@ -161,7 +161,7 @@ The client is identified by its IP address. If a reverse proxy is in front of yo
 Simple and dependency-free. Not shared across multiple server instances.
 
 ```python
-from mcp_guard import McpGuardMiddleware, JWTValidator, InMemoryRateLimiter
+from fastmcp_token_guard import McpGuardMiddleware, JWTValidator, InMemoryRateLimiter
 
 app = McpGuardMiddleware(
     mcp.streamable_http_app(),
@@ -180,7 +180,7 @@ Shared across all server instances. Requires the `redis` extra.
 
 ```python
 import redis.asyncio as redis
-from mcp_guard import McpGuardMiddleware, JWTValidator, RedisRateLimiter
+from fastmcp_token_guard import McpGuardMiddleware, JWTValidator, RedisRateLimiter
 
 redis_client = redis.from_url("redis://localhost:6379")
 
@@ -201,7 +201,7 @@ app = McpGuardMiddleware(
 You can implement your own validator by extending `TokenValidatorPort`. This is useful when you need custom validation logic that is not covered by the built-in validators.
 
 ```python
-from mcp_guard import McpGuardMiddleware, TokenValidatorPort
+from fastmcp_token_guard import McpGuardMiddleware, TokenValidatorPort
 
 class MyValidator(TokenValidatorPort):
     async def validate(self, token: str) -> bool:
@@ -229,8 +229,8 @@ app = McpGuardMiddleware(
 ## Development
 
 ```bash
-git clone https://github.com/camilo-dev-py/mcp-guard.git
-cd mcp-guard
+git clone https://github.com/camilo-dev-py/fastmcp-token-guard.git
+cd fastmcp-token-guard
 uv sync
 uv run pytest
 ```
