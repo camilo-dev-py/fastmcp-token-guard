@@ -1,7 +1,7 @@
 import logging
 import time
 
-from mcp_guard.core.ports.rate_limiter_port import RateLimiterPort
+from fastmcp_token_guard.core.ports.rate_limiter_port import RateLimiterPort
 
 logger = logging.getLogger(__name__)
 

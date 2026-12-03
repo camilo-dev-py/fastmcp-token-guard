@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import AsyncMock
-from mcp_guard.adapters.input.middleware import McpGuardMiddleware
-from mcp_guard.core.ports.token_validator_port import TokenValidatorPort
+from fastmcp_token_guard.adapters.input.middleware import McpGuardMiddleware
+from fastmcp_token_guard.core.ports.token_validator_port import TokenValidatorPort
 
 
 class AlwaysValidValidator(TokenValidatorPort):

@@ -4,7 +4,7 @@ from jose import jwt, JWTError
 
 logger = logging.getLogger(__name__)
 
-from mcp_guard.core.ports.token_validator_port import TokenValidatorPort
+from fastmcp_token_guard.core.ports.token_validator_port import TokenValidatorPort
 
 
 class JWTValidator(TokenValidatorPort):

@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from mcp_guard.adapters.output.proxy_validator import ProxyValidator
+from fastmcp_token_guard.adapters.output.proxy_validator import ProxyValidator
 
 
 VALIDATION_URL = "https://auth.example.com/validate"

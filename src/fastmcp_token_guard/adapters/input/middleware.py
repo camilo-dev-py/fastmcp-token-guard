@@ -1,10 +1,10 @@
 import logging
 import json
 
-from mcp_guard.config.settings import get_settings
-from mcp_guard.core.domain.auth_service import AuthService
-from mcp_guard.core.ports.rate_limiter_port import RateLimiterPort
-from mcp_guard.core.ports.token_validator_port import TokenValidatorPort
+from fastmcp_token_guard.config.settings import get_settings
+from fastmcp_token_guard.core.domain.auth_service import AuthService
+from fastmcp_token_guard.core.ports.rate_limiter_port import RateLimiterPort
+from fastmcp_token_guard.core.ports.token_validator_port import TokenValidatorPort
 
 logger = logging.getLogger(__name__)
 

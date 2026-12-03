@@ -1,5 +1,5 @@
 import pytest
-from mcp_guard.adapters.output.jwt_validator import JWTValidator
+from fastmcp_token_guard.adapters.output.jwt_validator import JWTValidator
 from jose import jwt
 
 SECRET_KEY = "test-secret-key"

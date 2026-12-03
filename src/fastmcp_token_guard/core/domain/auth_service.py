@@ -1,5 +1,5 @@
-from mcp_guard.core.ports.rate_limiter_port import RateLimiterPort
-from mcp_guard.core.ports.token_validator_port import TokenValidatorPort
+from fastmcp_token_guard.core.ports.rate_limiter_port import RateLimiterPort
+from fastmcp_token_guard.core.ports.token_validator_port import TokenValidatorPort
 
 
 class AuthService:

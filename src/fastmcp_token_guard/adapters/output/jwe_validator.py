@@ -3,7 +3,7 @@ import logging
 from jose import jwe
 from jose.exceptions import JWEError
 
-from mcp_guard.core.ports.token_validator_port import TokenValidatorPort
+from fastmcp_token_guard.core.ports.token_validator_port import TokenValidatorPort
 
 logger = logging.getLogger(__name__)
 

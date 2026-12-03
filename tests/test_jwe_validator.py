@@ -1,7 +1,7 @@
 import pytest
 from jose import jwe
 
-from mcp_guard.adapters.output.jwe_validator import JWEValidator
+from fastmcp_token_guard.adapters.output.jwe_validator import JWEValidator
 
 KEY = b"supersecretkey1234567890123456ab"
 

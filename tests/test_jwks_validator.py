@@ -5,7 +5,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.backends import default_backend
 
-from mcp_guard.adapters.output.jwks_validator import JWKSValidator
+from fastmcp_token_guard.adapters.output.jwks_validator import JWKSValidator
 
 JWKS_URL = "https://auth.example.com/.well-known/jwks.json"
 

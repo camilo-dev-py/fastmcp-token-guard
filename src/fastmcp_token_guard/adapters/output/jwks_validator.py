@@ -4,7 +4,7 @@ import time
 import httpx
 from jose import jwt, JWTError
 
-from mcp_guard.core.ports.token_validator_port import TokenValidatorPort
+from fastmcp_token_guard.core.ports.token_validator_port import TokenValidatorPort
 
 logger = logging.getLogger(__name__)
 

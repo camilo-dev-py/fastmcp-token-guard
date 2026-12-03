@@ -1,5 +1,5 @@
 import pytest
-from mcp_guard.adapters.output.in_memory_rate_limiter import InMemoryRateLimiter
+from fastmcp_token_guard.adapters.output.in_memory_rate_limiter import InMemoryRateLimiter
 
 
 class TestInMemoryRateLimiter:
